@@ -5,8 +5,8 @@ Trabalho final da disciplina de Sistemas Operacionais.
 
 ## Integrantes
 
-- Otavio Pasqual RA:2707322
-- Gean Antunes RA:2727498
+- Otavio Pasqual 
+- Gean Antunes 
 
 ## Objetivo
 
