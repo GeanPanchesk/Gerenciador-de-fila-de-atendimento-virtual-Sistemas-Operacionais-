@@ -110,7 +110,7 @@ static int fila_show(struct seq_file *m, void *v)
 static int fila_open(struct inode *inode, struct file *file)
 {
     int resultado;
-
+    file->private_data = NULL;
     resultado = single_open(file, fila_show, NULL);
 
     if (resultado)
