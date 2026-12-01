@@ -1,245 +1,176 @@
-#Gerenciador de Atendimento Virtual
-##Sobre o projeto
 
-Este projeto consiste no desenvolvimento de um módulo carregável do kernel Linux (Loadable Kernel Module – LKM), implementado em linguagem C, com o objetivo de criar um dispositivo virtual para gerenciamento de atendimentos.
+# Gerenciador de Fila de Atendimento Virtual
 
-O sistema permitirá cadastrar, consultar, chamar e finalizar atendimentos por meio de uma aplicação em espaço de usuário.
+Trabalho final da disciplina de Sistemas Operacionais.
 
-A comunicação entre a aplicação e o módulo será realizada por meio das interfaces /proc e /dev.
+## Integrantes
 
-##Objetivos
-Desenvolver um módulo carregável para o kernel Linux utilizando a linguagem C.
-Criar uma interface /proc para configuração e consulta dos parâmetros do dispositivo.
-Disponibilizar um arquivo de dispositivo em /dev para comunicação com aplicações em espaço de usuário.
-Implementar as operações open(), release(), read() e write().
-Implementar pelo menos três comandos ioctl para controle do dispositivo.
-Desenvolver uma aplicação em C para interação com o dispositivo.
-Implementar uma estrutura de dados para armazenamento e gerenciamento dos atendimentos.
-Garantir a consistência dos dados em acessos concorrentes.
-Implementar validação dos parâmetros recebidos e tratamento de erros.
-Disponibilizar estatísticas de utilização do dispositivo.
-Garantir a liberação dos recursos alocados durante a finalização do módulo.
-Funcionalidades
+- Otavio Pasqual RA:2707322
+- Gean Antunes RA:2727498
 
-##O Gerenciador de Atendimento Virtual contará com as seguintes funcionalidades:
+## Objetivo
 
-Cadastro de novos atendimentos.
-Consulta dos atendimentos registrados.
-Organização da fila de atendimento.
-Chamada do próximo atendimento.
-Finalização de atendimentos.
-Consulta dos parâmetros do dispositivo.
-Visualização de estatísticas de utilização.
-Arquitetura do projeto
+Desenvolver um dispositivo virtual no kernel Linux,
+utilizando a linguagem C, para simular um sistema de
+gerenciamento de filas de atendimento.
 
-##O projeto será dividido em duas partes principais: Kernel Space e User Space.
+## Funcionalidades
 
-###Kernel Space
+- Geração de senhas.
+- Chamada de senhas em ordem FIFO.
+- Finalização de atendimentos.
+- Limpeza da fila de espera.
+- Consulta do estado da fila.
+- Configuração da capacidade da fila.
+- Consulta de estatísticas.
+- Controle de acessos concorrentes utilizando mutex.
+- Tratamento de erros e validação de parâmetros.
 
-Responsável pelo funcionamento interno do dispositivo virtual.
+## Regras de funcionamento
 
-Implementação do módulo carregável do kernel Linux.
-Definição das estruturas de dados dos atendimentos.
-Implementação da fila de atendimento.
-Criação da interface /proc.
-Criação do dispositivo em /dev.
-Implementação das operações open(), release(), read() e write().
-Implementação dos comandos ioctl.
-Controle de concorrência e sincronização dos dados.
-Validação dos parâmetros recebidos.
-Gerenciamento de memória e liberação de recursos.
+- A capacidade da fila pode variar de 1 a 100 senhas.
+- A capacidade inicial é de 100 senhas.
+- Apenas um atendimento pode ocorrer por vez.
+- As senhas são chamadas em ordem de chegada.
+- A limpeza da fila não cancela o atendimento atual.
+- A capacidade não pode ser reduzida abaixo da
+  quantidade de senhas aguardando.
 
-###User Space
+## Estrutura do projeto
 
-Responsável pela interação com o dispositivo.
+- fila.c: implementação do módulo do kernel.
+- fila.h: definições compartilhadas e comandos ioctl.
+- cliente.c: programa de interação com o dispositivo.
+- Makefile: automatização da compilação.
+- README.md: documentação do projeto.
 
-Desenvolvimento de uma aplicação em C.
-Comunicação com o dispositivo por meio de /dev.
-Cadastro de atendimentos.
-Consulta da fila.
-Chamada do próximo atendimento.
-Finalização de atendimentos.
-Consulta das estatísticas do sistema.
+## Requisitos
 
-##Estrutura de dados
+- Sistema operacional Linux.
+- GCC.
+- Make.
+- Linux Headers compatíveis com o kernel em execução.
 
-O dispositivo utilizará estruturas de dados para armazenar e organizar os atendimentos.
+## Instalação das dependências
 
-As estruturas serão responsáveis por representar os atendimentos e controlar a fila utilizada pelo gerenciador.
+```bash
+sudo apt update
+sudo apt install build-essential linux-headers-$(uname -r)
+```
 
-Serão implementados mecanismos para:
+## Compilação
 
-Armazenar os atendimentos.
-Identificar os atendimentos.
-Organizar a fila.
-Inserir e finalizar atendimentos.
-Consultar os atendimentos pendentes.
-
-##Interfaces do dispositivo
-
-###Arquivo /dev
-
-O dispositivo será disponibilizado em:
-
-/dev/gerenciador_atendimento
-
-Essa interface permitirá que aplicações em espaço de usuário realizem operações de leitura, escrita e controle do dispositivo.
-
-###Interface /proc
-
-As informações e configurações do dispositivo serão disponibilizadas em:
-
-/proc/gerenciador_atendimento
-
-Por meio dessa interface, será possível consultar e configurar os parâmetros do dispositivo, além de visualizar suas estatísticas.
-
-##Operações do dispositivo
-
-Serão implementadas as seguintes operações:
-
-Operação	Descrição
-open()	Abre o dispositivo para interação.
-release()	Fecha o dispositivo.
-read()	Permite consultar informações dos atendimentos.
-write()	Permite enviar dados para cadastro ou atualização.
-
-##Comandos IOCTL
-
-Serão implementados pelo menos três comandos ioctl para controlar as operações do Gerenciador de Atendimento Virtual.
-
-Comando	Descrição
-IOCTL_ADICIONAR	Adiciona um novo atendimento à fila.
-IOCTL_PROXIMO	Chama o próximo atendimento disponível.
-IOCTL_FINALIZAR	Finaliza um atendimento.
-
-##Aplicação em C
-
-Será desenvolvida uma aplicação em C para permitir que o usuário interaja com o dispositivo por meio do arquivo /dev/gerenciador_atendimento.
-
-A aplicação contará com um menu interativo com as seguintes opções:
-
-Cadastrar atendimento.
-Chamar próximo atendimento.
-Consultar fila.
-Finalizar atendimento.
-Consultar estatísticas.
-Sair.
-
-A comunicação será realizada utilizando as operações do dispositivo e os comandos ioctl implementados pelo módulo.
-
-##Segurança e consistência dos dados
-
-Para garantir o funcionamento correto do dispositivo, serão utilizados mecanismos de sincronização para controlar acessos simultâneos às estruturas de dados.
-
-Serão implementadas as seguintes medidas:
-
-Proteção das estruturas de dados compartilhadas.
-Sincronização das operações de cadastro, chamada e finalização.
-Controle de concorrência.
-Validação dos parâmetros recebidos.
-Tratamento de erros nas operações.
-Verificação dos limites dos dados recebidos.
-Gerenciamento adequado de memória.
-
-##Estatísticas de utilização
-
-O dispositivo disponibilizará informações sobre sua utilização, incluindo:
-
-Quantidade de atendimentos cadastrados.
-Quantidade de atendimentos concluídos.
-Quantidade de atendimentos pendentes.
-Quantidade de atendimentos chamados.
-Quantidade de operações realizadas.
-
-As estatísticas serão disponibilizadas por meio da interface /proc.
-
-##Testes
-
-Serão realizados testes para verificar o funcionamento do módulo e a comunicação com a aplicação em espaço de usuário.
-
-Os testes contemplarão:
-
-Compilação e carregamento do módulo.
-Criação e acesso ao dispositivo.
-Operações de leitura e escrita.
-Execução dos comandos ioctl.
-Cadastro, consulta, chamada e finalização de atendimentos.
-Validação de parâmetros inválidos.
-Testes com fila cheia e vazia.
-Acessos simultâneos ao dispositivo.
-Consulta das estatísticas.
-Remoção do módulo e liberação dos recursos.
-
-##Tecnologias utilizadas
-
-Linguagem C.
-Sistema operacional Linux.
-Kernel Linux.
-GCC.
-Makefile.
-Interface /proc.
-Interface /dev.
-Chamadas de sistema.
-Comandos ioctl.
-Mecanismos de sincronização do kernel.
-
-##Estrutura do projeto
-
-text
-gerenciador-atendimento/
-│
-├── driver/
-│   ├── gerenciador_atendimento.c
-│   ├── gerenciador_atendimento.h
-│   └── Makefile
-│
-├── user/
-│   ├── cliente.c
-│   ├── gerenciador_atendimento_ioctl.h
-│   └── Makefile
-│
-├── README.md
-└── .gitignore
-
-##Compilação e execução
-1. Compilar o módulo
-bash
-cd driver
+```bash
 make
+```
 
-2. Carregar o módulo no kernel
-bash
-sudo insmod gerenciador_atendimento.ko
+A compilação gera o módulo fila.ko e o executável cliente.
 
-3. Verificar se o módulo foi carregado
-bash
-lsmod | grep gerenciador_atendimento
+## Carregamento do módulo
 
-4. Verificar as interfaces
-bash
-ls -l /dev/gerenciador_atendimento
-cat /proc/gerenciador_atendimento
+```bash
+sudo insmod fila.ko
+```
 
-5. Compilar a aplicação em C
-bash
-cd user
-make
+## Execução do programa cliente
 
-6. Executar a aplicação
-bash
+```bash
 sudo ./cliente
+```
 
-7. Remover o módulo
+O programa apresenta um menu para interação com
+o dispositivo virtual.
 
-Após encerrar a aplicação e liberar o dispositivo:
+## Interface do dispositivo
 
-bash
-sudo rmmod gerenciador_atendimento
+O dispositivo utiliza o arquivo /dev/fila para
+receber comandos e fornecer informações.
 
-##Considerações finais
+Gerar senha:
 
-O Gerenciador de Atendimento Virtual tem como finalidade aplicar conceitos de desenvolvimento de módulos para o kernel Linux e comunicação entre kernel space e user space.
+```bash
+echo gerar | sudo tee /dev/fila
+```
 
-Por meio da implementação do dispositivo virtual, serão trabalhados conceitos de gerenciamento de dispositivos, estruturas de dados, operações de entrada e saída, chamadas ioctl, sincronização de dados e gerenciamento de recursos.
+Chamar senha:
 
-O projeto permitirá compreender melhor o funcionamento interno do Linux e a comunicação entre aplicações e módulos do kernel.
+```bash
+echo chamar | sudo tee /dev/fila
+```
+
+Consultar estado da fila:
+
+```bash
+sudo cat /dev/fila
+```
+
+Finalizar atendimento:
+
+```bash
+echo finalizar | sudo tee /dev/fila
+```
+
+Limpar fila de espera:
+
+```bash
+echo limpar | sudo tee /dev/fila
+```
+
+## Interface de configuração
+
+A interface /proc/fila permite consultar estatísticas
+e modificar a capacidade da fila.
+
+Consulta:
+
+```bash
+cat /proc/fila
+```
+
+Alteração da capacidade:
+
+```bash
+echo 50 | sudo tee /proc/fila
+```
+
+## Comandos ioctl
+
+- FILA_GERAR: gera uma nova senha.
+- FILA_CHAMAR: chama a próxima senha.
+- FILA_FINALIZAR: finaliza o atendimento.
+- FILA_LIMPAR: limpa a fila de espera.
+- FILA_TAMANHO: consulta o tamanho da fila.
+
+## Sincronização
+
+O módulo utiliza mutex para garantir a exclusão mútua
+e evitar condições de corrida durante o acesso aos
+dados compartilhados.
+
+## Estatísticas
+
+- Total de senhas geradas.
+- Total de atendimentos finalizados.
+- Total de aberturas do dispositivo.
+
+## Permissões
+
+O dispositivo /dev/fila possui permissões 0660.
+A interface /proc/fila possui permissões 0644.
+
+Os comandos de administração utilizam sudo para
+garantir as permissões necessárias.
+
+## Remoção do módulo
+
+Feche o programa cliente antes de remover o módulo.
+
+```bash
+sudo rmmod fila
+```
+
+## Limpeza dos arquivos de compilação
+
+```bash
+make clean
+```
