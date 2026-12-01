@@ -1,5 +1,5 @@
-Gerenciador de Atendimento Virtual
-Sobre o projeto
+#Gerenciador de Atendimento Virtual
+##Sobre o projeto
 
 Este projeto consiste no desenvolvimento de um módulo carregável do kernel Linux (Loadable Kernel Module – LKM), implementado em linguagem C, com o objetivo de criar um dispositivo virtual para gerenciamento de atendimentos.
 
@@ -7,7 +7,7 @@ O sistema permitirá cadastrar, consultar, chamar e finalizar atendimentos por m
 
 A comunicação entre a aplicação e o módulo será realizada por meio das interfaces /proc e /dev.
 
-Objetivos
+##Objetivos
 Desenvolver um módulo carregável para o kernel Linux utilizando a linguagem C.
 Criar uma interface /proc para configuração e consulta dos parâmetros do dispositivo.
 Disponibilizar um arquivo de dispositivo em /dev para comunicação com aplicações em espaço de usuário.
@@ -21,7 +21,7 @@ Disponibilizar estatísticas de utilização do dispositivo.
 Garantir a liberação dos recursos alocados durante a finalização do módulo.
 Funcionalidades
 
-O Gerenciador de Atendimento Virtual contará com as seguintes funcionalidades:
+##O Gerenciador de Atendimento Virtual contará com as seguintes funcionalidades:
 
 Cadastro de novos atendimentos.
 Consulta dos atendimentos registrados.
@@ -32,9 +32,9 @@ Consulta dos parâmetros do dispositivo.
 Visualização de estatísticas de utilização.
 Arquitetura do projeto
 
-O projeto será dividido em duas partes principais: Kernel Space e User Space.
+##O projeto será dividido em duas partes principais: Kernel Space e User Space.
 
-Kernel Space
+###Kernel Space
 
 Responsável pelo funcionamento interno do dispositivo virtual.
 
@@ -48,7 +48,8 @@ Implementação dos comandos ioctl.
 Controle de concorrência e sincronização dos dados.
 Validação dos parâmetros recebidos.
 Gerenciamento de memória e liberação de recursos.
-User Space
+
+###User Space
 
 Responsável pela interação com o dispositivo.
 
@@ -59,7 +60,8 @@ Consulta da fila.
 Chamada do próximo atendimento.
 Finalização de atendimentos.
 Consulta das estatísticas do sistema.
-Estrutura de dados
+
+##Estrutura de dados
 
 O dispositivo utilizará estruturas de dados para armazenar e organizar os atendimentos.
 
@@ -72,8 +74,10 @@ Identificar os atendimentos.
 Organizar a fila.
 Inserir e finalizar atendimentos.
 Consultar os atendimentos pendentes.
-Interfaces do dispositivo
-Arquivo /dev
+
+##Interfaces do dispositivo
+
+###Arquivo /dev
 
 O dispositivo será disponibilizado em:
 
@@ -81,7 +85,7 @@ O dispositivo será disponibilizado em:
 
 Essa interface permitirá que aplicações em espaço de usuário realizem operações de leitura, escrita e controle do dispositivo.
 
-Interface /proc
+###Interface /proc
 
 As informações e configurações do dispositivo serão disponibilizadas em:
 
@@ -89,7 +93,7 @@ As informações e configurações do dispositivo serão disponibilizadas em:
 
 Por meio dessa interface, será possível consultar e configurar os parâmetros do dispositivo, além de visualizar suas estatísticas.
 
-Operações do dispositivo
+##Operações do dispositivo
 
 Serão implementadas as seguintes operações:
 
@@ -98,7 +102,8 @@ open()	Abre o dispositivo para interação.
 release()	Fecha o dispositivo.
 read()	Permite consultar informações dos atendimentos.
 write()	Permite enviar dados para cadastro ou atualização.
-Comandos IOCTL
+
+##Comandos IOCTL
 
 Serão implementados pelo menos três comandos ioctl para controlar as operações do Gerenciador de Atendimento Virtual.
 
@@ -106,7 +111,8 @@ Comando	Descrição
 IOCTL_ADICIONAR	Adiciona um novo atendimento à fila.
 IOCTL_PROXIMO	Chama o próximo atendimento disponível.
 IOCTL_FINALIZAR	Finaliza um atendimento.
-Aplicação em C
+
+##Aplicação em C
 
 Será desenvolvida uma aplicação em C para permitir que o usuário interaja com o dispositivo por meio do arquivo /dev/gerenciador_atendimento.
 
@@ -121,7 +127,7 @@ Sair.
 
 A comunicação será realizada utilizando as operações do dispositivo e os comandos ioctl implementados pelo módulo.
 
-Segurança e consistência dos dados
+##Segurança e consistência dos dados
 
 Para garantir o funcionamento correto do dispositivo, serão utilizados mecanismos de sincronização para controlar acessos simultâneos às estruturas de dados.
 
@@ -134,7 +140,8 @@ Validação dos parâmetros recebidos.
 Tratamento de erros nas operações.
 Verificação dos limites dos dados recebidos.
 Gerenciamento adequado de memória.
-Estatísticas de utilização
+
+##Estatísticas de utilização
 
 O dispositivo disponibilizará informações sobre sua utilização, incluindo:
 
@@ -146,7 +153,7 @@ Quantidade de operações realizadas.
 
 As estatísticas serão disponibilizadas por meio da interface /proc.
 
-Testes
+##Testes
 
 Serão realizados testes para verificar o funcionamento do módulo e a comunicação com a aplicação em espaço de usuário.
 
@@ -162,7 +169,9 @@ Testes com fila cheia e vazia.
 Acessos simultâneos ao dispositivo.
 Consulta das estatísticas.
 Remoção do módulo e liberação dos recursos.
-Tecnologias utilizadas
+
+##Tecnologias utilizadas
+
 Linguagem C.
 Sistema operacional Linux.
 Kernel Linux.
@@ -173,7 +182,9 @@ Interface /dev.
 Chamadas de sistema.
 Comandos ioctl.
 Mecanismos de sincronização do kernel.
-Estrutura do projeto
+
+##Estrutura do projeto
+
 text
 gerenciador-atendimento/
 │
@@ -190,7 +201,7 @@ gerenciador-atendimento/
 ├── README.md
 └── .gitignore
 
-Compilação e execução
+##Compilação e execução
 1. Compilar o módulo
 bash
 cd driver
@@ -225,7 +236,7 @@ Após encerrar a aplicação e liberar o dispositivo:
 bash
 sudo rmmod gerenciador_atendimento
 
-Considerações finais
+##Considerações finais
 
 O Gerenciador de Atendimento Virtual tem como finalidade aplicar conceitos de desenvolvimento de módulos para o kernel Linux e comunicação entre kernel space e user space.
 
